@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: "0 21 * * *"   # 매일 오전 6시 (한국시간)
   workflow_dispatch:        # Actions 탭에서 "Run workflow"로 바로 실행 가능
+
 permissions:
   contents: write
 
@@ -27,6 +28,7 @@ jobs:
 
       - name: 기사·학술자료 수집 및 번역
         env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python collector/collect.py
