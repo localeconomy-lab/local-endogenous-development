@@ -5,7 +5,7 @@
   "paper_years": 3,
   "keep_days": 365,
   "max_items": 6000,
-  "translate_per_run": 150,
+  "translate_per_run": 400,
   "categories": [
     {
       "id": "c01",
