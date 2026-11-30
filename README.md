@@ -1,7 +1,7 @@
 # 지역순환경제 자료 앱
 
 지역순환경제와 관련된 국내외 기사와 학술자료를 12개 카테고리별로 **매일 자동으로 모아**, 휴대폰에서 열어 **검색**할 수 있게 해 주는 앱입니다.
-해외 자료는 한국어로 **자동 번역**되고, 논문은 한국어 요약도 함께 달립니다.
+해외 자료는 제목이 한국어로 **자동 번역**됩니다(구글 번역, 무료·키 불필요).
 
 ## 구성
 
@@ -16,11 +16,11 @@
 자료 출처
 - 국내·해외 기사: Google 뉴스 검색
 - 학술자료: OpenAlex (전 세계 논문 데이터베이스)
-- 번역·요약: Claude API
+- 제목 번역: 구글 번역 비공식 주소 (무료, 가입·키 불필요. 공식 서비스가 아니라 언제든 막힐 수 있음)
 
 ## 설치 방법 (처음 한 번, 약 15분)
 
-비용: GitHub는 무료입니다. 번역에 쓰는 Claude API만 사용한 만큼 비용이 듭니다. 기본 번역 모델(Haiku 5.5)로 하루 30~80건을 번역하면 한 달 수백 원 수준으로 예상되지만, 어림값이므로 실제 청구액은 Anthropic 콘솔에서 확인하세요. 콘솔에서 월 사용 한도를 정해 두면 안심입니다.
+비용: 모두 무료입니다. GitHub도, 제목 번역(구글 번역 비공식 주소)도 무료이며 따로 가입할 것이 없습니다.
 
 ### 1. GitHub 저장소 만들기
 1. https://github.com 에 가입·로그인합니다.
@@ -28,13 +28,15 @@
 3. 만든 저장소에서 **Add file → Upload files**를 누르고, 이 폴더의 `collector`, `docs`, `.github` 폴더와 `README.md`를 끌어다 놓은 뒤 **Commit changes**를 누릅니다.
    - `.github` 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있습니다. 탐색기 **보기 → 숨긴 항목**을 켜세요.
 
-### 2. 번역용 Claude API 키 넣기
-1. https://console.anthropic.com 에서 API 키를 만듭니다.
-2. GitHub 저장소 **Settings → Secrets and variables → Actions → New repository secret**
-   - Name: `ANTHROPIC_API_KEY`, Secret: 발급받은 키
-3. (권장) 학술자료용 OpenAlex 무료 키: https://openalex.org/settings/api 에서 발급 후 같은 방법으로 `OPENALEX_API_KEY` 로 등록합니다. 키가 없으면 같은 서버를 쓰는 다른 사용자들과 하루 무료 한도를 나눠 써서 학술자료가 빠지는 날이 생길 수 있습니다.
+### 2. 번역 설정 (할 일 없음)
+제목 번역은 기본으로 구글 번역 비공식 주소를 쓰므로 키가 필요 없습니다.
+구글 쪽이 막혀 번역이 안 되는 날이 계속되면 아래 중 하나로 바꿀 수 있습니다.
+GitHub 저장소 **Settings → Secrets and variables → Actions → New repository secret** 에 키를 등록하면 자동으로 그쪽을 씁니다.
+- `DEEPL_API_KEY`: DeepL API Free(월 50만 자 무료, https://www.deepl.com/pro-api 에서 가입)
+- `ANTHROPIC_API_KEY`: Claude API(유료, 논문 한국어 요약까지 제공)
+(선택) 학술자료용 OpenAlex 무료 키: https://openalex.org/settings/api 에서 발급 후 같은 방법으로 `OPENALEX_API_KEY` 로 등록합니다. 키가 없으면 같은 서버를 쓰는 다른 사용자들과 하루 무료 한도를 나눠 써서 학술자료가 빠지는 날이 생길 수 있습니다.
 
-키를 넣지 않아도 앱은 동작합니다. 해외 자료가 영어 원문 그대로 "번역 대기"로 표시되고, 키를 넣으면 다음 실행 때 한꺼번에 번역됩니다.
+번역에 실패한 자료는 영어 원문 그대로 "번역 대기"로 표시되고, 다음 실행 때 다시 번역을 시도합니다.
 
 ### 3. 웹 게시 켜기 (GitHub Pages)
 1. 저장소 **Settings → Pages**
@@ -63,5 +65,5 @@
 
 ## 참고
 - 자료는 최근 1년치(최대 6,000건)를 보관합니다. 기간은 `config.json` 의 `keep_days`, `max_items` 로 바꿀 수 있습니다.
-- 번역 모델은 기본값이 `claude-haiku-5-5`(저렴) 입니다. 번역 품질을 더 높이고 싶으면 워크플로 파일(`.github/workflows/daily-update.yml`)의 `env` 에 `CLAUDE_MODEL: claude-opus-5-5` 를 추가하면 됩니다(한 달 1만 원 안팎 예상).
+- 번역 우선순위: `DEEPL_API_KEY` 가 있으면 DeepL → 없고 `ANTHROPIC_API_KEY` 가 있으면 Claude(기본 모델 `claude-haiku-5-5`, 한 달 수백 원 예상) → 둘 다 없으면 구글 번역(무료).
 - 기사 원문 저작권은 각 언론사에 있으며, 앱은 제목과 링크만 보여줍니다.
