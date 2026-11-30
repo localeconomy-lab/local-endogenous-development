@@ -3,9 +3,12 @@
 매일 GitHub Actions에서 실행되어 docs/data/items.json 을 갱신합니다.
 - 국내/해외 뉴스: Google 뉴스 RSS 검색
 - 학술자료: OpenAlex API
-- 해외(비한국어) 자료: ANTHROPIC_API_KEY 가 있으면 Claude로 제목 번역 + 한국어 요약
+- 해외(비한국어) 자료 제목 번역:
+    기본: 구글 번역 비공식 주소(무료, 키 불필요, 제목만 번역)
+    DEEPL_API_KEY 가 있으면 DeepL(무료 API, 제목만 번역)
+    ANTHROPIC_API_KEY 가 있으면 Claude(제목 번역 + 논문 한국어 요약, 유료)
 
-외부 패키지는 번역용 anthropic 하나뿐이며, 없으면 번역만 건너뜁니다.
+외부 패키지는 Claude 번역용 anthropic 하나뿐이며, 없으면 Claude 번역만 건너뜁니다.
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -183,9 +187,89 @@ SYSTEM = (
 
 
 def translate(items: list[dict]) -> int:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        log("ANTHROPIC_API_KEY 없음 → 번역 건너뜀")
-        return 0
+    if os.environ.get("DEEPL_API_KEY"):
+        return translate_deepl(items)
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return translate_claude(items)
+    return translate_google_free(items)
+
+
+def translate_google_free(items: list[dict]) -> int:
+    """구글 번역 비공식 주소로 제목만 무료 번역 (키 불필요).
+
+    공식 서비스가 아니라 언제든 막히거나 형식이 바뀔 수 있습니다.
+    실패한 자료는 '번역 대기'로 남고 다음 실행 때 다시 시도합니다.
+    """
+    done = 0
+    fails = 0
+    for it in items:
+        q = urllib.parse.quote(it["title"])
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ko&dt=t&q={q}"
+        raw = fetch(url, timeout=20)
+        try:
+            data = json.loads(raw)
+            text = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
+        except Exception:
+            text = ""
+        if text and text != it["title"]:
+            it["title_ko"] = text
+            it["summary_ko"] = ""
+            done += 1
+            fails = 0
+        else:
+            fails += 1
+            if fails >= 10:  # 연속 실패 = 막힌 것으로 보고 오늘은 중단
+                log("  구글 번역 연속 실패 → 오늘은 번역 중단")
+                break
+        time.sleep(0.5)
+    return done
+
+
+def translate_deepl(items: list[dict]) -> int:
+    """DeepL API로 제목만 한국어로 번역 (무료 키는 월 50만 자까지)."""
+    key = os.environ["DEEPL_API_KEY"].strip()
+    # 무료 키는 ':fx'로 끝나며 api-free 주소를 씀
+    host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
+    done = 0
+    for start in range(0, len(items), 50):  # 한 번에 최대 50개
+        batch = items[start:start + 50]
+        body = json.dumps({"text": [it["title"] for it in batch], "target_lang": "KO"}).encode("utf-8")
+        req = urllib.request.Request(
+            f"https://{host}/v2/translate",
+            data=body,
+            headers={
+                "Authorization": f"DeepL-Auth-Key {key}",
+                "Content-Type": "application/json",
+                "User-Agent": UA,
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 403:
+                log("  DeepL 키가 올바르지 않음 → 번역 중단")
+                break
+            if e.code == 456:
+                log("  DeepL 이번 달 무료 한도 초과 → 번역 중단 (다음 달에 자동 재개)")
+                break
+            log(f"  DeepL 오류 {e.code}, 이 묶음 건너뜀")
+            time.sleep(5)
+            continue
+        except Exception as e:
+            log(f"  DeepL 연결 오류: {e}")
+            continue
+        for it, tr in zip(batch, data.get("translations", [])):
+            text = (tr.get("text") or "").strip()
+            if text:
+                it["title_ko"] = text
+                it["summary_ko"] = ""
+                done += 1
+        time.sleep(1)
+    return done
+
+
+def translate_claude(items: list[dict]) -> int:
     try:
         import anthropic
     except ImportError:
