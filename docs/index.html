@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지역순환경제</title>
+<meta name="description" content="지역순환경제 관련 국내외 기사와 학술자료를 카테고리별로 매일 모아 보여줍니다.">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="지역순환경제">
+<style>
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --text:#1d2521; --muted:#5f6b65; --line:#e3e1da;
+  --brand:#1f6f5c; --brand-soft:#e3f0ec; --accent:#b85c1e; --accent-soft:#f8ebe1;
+  --paper:#4b5fb0; --paper-soft:#e8ebf8; --mark:#fff0a8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121614; --surface:#1b211e; --text:#e6ebe8; --muted:#9aa6a0; --line:#2b3430;
+    --brand:#5cc0a2; --brand-soft:#1d3a32; --accent:#e69a62; --accent-soft:#3a2a1e;
+    --paper:#97a6ec; --paper-soft:#262c48; --mark:#5b5017;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  -webkit-text-size-adjust:100%}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:calc(env(safe-area-inset-top) + 12px) 16px 10px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;max-width:860px;margin:0 auto}
+h1{font-size:21px;margin:0;letter-spacing:-.02em;color:var(--brand)}
+.updated{font-size:12px;color:var(--muted)}
+.searchwrap{max-width:860px;margin:10px auto 0;position:relative}
+#q{width:100%;font-size:16px;padding:11px 38px 11px 14px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--text);outline:none}
+#q:focus{border-color:var(--brand)}
+#clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;
+  color:var(--muted);font-size:20px;padding:6px 8px;cursor:pointer;display:none}
+.cats{max-width:860px;margin:10px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--text);
+  padding:7px 12px;border-radius:999px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip .n{color:var(--muted);font-size:12px;margin-left:3px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip[aria-pressed="true"] .n{color:#ffffffcc}
+.filters{max-width:860px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.seg{flex:0 0 auto;display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);padding:6px 9px;font-size:13px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand);font-weight:600}
+main{max-width:860px;margin:0 auto;padding:12px 16px calc(env(safe-area-inset-bottom) + 40px)}
+.intro{background:var(--brand-soft);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.intro h2{margin:0 0 6px;font-size:17px}
+.intro p{margin:0;font-size:14px;line-height:1.6;color:var(--text)}
+.count{font-size:13px;color:var(--muted);margin:4px 2px 10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:6px}
+.badge{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px}
+.b-news{background:var(--brand-soft);color:var(--brand)}
+.b-paper{background:var(--paper-soft);color:var(--paper)}
+.b-intl{background:var(--accent-soft);color:var(--accent)}
+.card h3{font-size:16px;line-height:1.45;margin:0;font-weight:650;letter-spacing:-.01em}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.orig{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
+.sum{font-size:14px;line-height:1.6;margin-top:7px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--muted);gap:8px}
+.tags{display:flex;gap:4px;flex-wrap:wrap}
+.tag{border:0;background:none;color:var(--muted);padding:0;font-size:12px;cursor:pointer}
+.tag:hover{color:var(--brand);text-decoration:underline}
+.star{border:0;background:none;font-size:20px;cursor:pointer;color:var(--muted);padding:2px 4px;line-height:1}
+.star[aria-pressed="true"]{color:#e0a400}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+.more{display:block;width:100%;padding:12px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text);border-radius:12px;font-size:15px;cursor:pointer;margin-top:6px}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:15px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>지역순환경제</h1>
+    <span class="updated" id="updated"></span>
+  </div>
+  <div class="searchwrap">
+    <input id="q" type="search" placeholder="기사·논문 검색 (예: 프레스턴, 온누리)" autocomplete="off" enterkeyhint="search">
+    <button id="clear" aria-label="검색어 지우기">×</button>
+  </div>
+  <nav class="cats" id="cats" aria-label="카테고리"></nav>
+  <div class="filters">
+    <div class="seg" id="f-type">
+      <button data-v="all" aria-pressed="true">전체</button>
+      <button data-v="news" aria-pressed="false">기사</button>
+      <button data-v="paper" aria-pressed="false">학술</button>
+    </div>
+    <div class="seg" id="f-lang">
+      <button data-v="all" aria-pressed="true">국내+해외</button>
+      <button data-v="ko" aria-pressed="false">국내</button>
+      <button data-v="intl" aria-pressed="false">해외</button>
+    </div>
+    <div class="seg" id="f-period">
+      <button data-v="all" aria-pressed="true">전 기간</button>
+      <button data-v="7" aria-pressed="false">1주</button>
+      <button data-v="30" aria-pressed="false">1달</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="intro"></section>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+  <button class="more" id="more" hidden>더 보기</button>
+</main>
+<script>
+const state = {cat:"all", type:"all", lang:"all", period:"all", q:"", shown:30};
+let DATA = {categories:[], items:[]};
+let catById = {};
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let saved = new Set(store.get("saved", []));
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function terms(){ return state.q.toLowerCase().split(/\s+/).filter(Boolean); }
+function hl(text){
+  let out = esc(text);
+  for(const t of terms()){
+    const re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+    out = out.replace(re, "<mark>$1</mark>");
+  }
+  return out;
+}
+
+function filtered(){
+  const ts = terms();
+  const minDate = state.period === "all" ? "" :
+    new Date(Date.now() - Number(state.period) * 864e5).toISOString().slice(0,10);
+  return DATA.items.filter(it => {
+    if(state.cat === "saved"){ if(!saved.has(it.id)) return false; }
+    else if(state.cat !== "all" && !it.cats.includes(state.cat)) return false;
+    if(state.type !== "all" && it.type !== state.type) return false;
+    if(state.lang === "ko" && it.lang !== "ko") return false;
+    if(state.lang === "intl" && it.lang === "ko") return false;
+    if(minDate && it.date < minDate) return false;
+    if(ts.length){
+      const hay = (it._hay ||= [it.title, it.title_ko, it.summary, it.summary_ko, it.source, it.authors,
+        ...it.cats.map(c => catById[c]?.name)].join(" ").toLowerCase());
+      if(!ts.every(t => hay.includes(t))) return false;
+    }
+    return true;
+  });
+}
+
+function renderCats(){
+  const counts = {};
+  for(const it of DATA.items) for(const c of it.cats) counts[c] = (counts[c]||0) + 1;
+  const chips = [{id:"all", short:"전체", n:DATA.items.length}]
+    .concat(DATA.categories.map((c,i) => ({id:c.id, short:`${i+1}. ${c.short}`, n:counts[c.id]||0})))
+    .concat([{id:"saved", short:"★ 저장", n:saved.size}]);
+  $("#cats").innerHTML = chips.map(c =>
+    `<button class="chip" data-id="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.short)}<span class="n">${c.n}</span></button>`).join("");
+}
+
+function card(it){
+  const intl = it.lang !== "ko";
+  const title = intl && it.title_ko ? it.title_ko : it.title;
+  const sum = intl ? (it.summary_ko || "") : (it.type === "paper" ? (it.summary||"").slice(0, 260) + ((it.summary||"").length > 260 ? "…" : "") : "");
+  const badges = [
+    `<span class="badge ${it.type==="paper"?"b-paper":"b-news"}">${it.type==="paper"?"학술":"기사"}</span>`,
+    intl ? `<span class="badge b-intl">${it.title_ko ? "해외·번역" : "해외·번역 대기"}</span>` : ""
+  ].join("");
+  return `<article class="card">
+    <div class="meta">${badges}<span>${esc(it.source || "")}</span><span>· ${esc(it.date)}</span></div>
+    <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${hl(title)}</a></h3>
+    ${intl && it.title_ko ? `<div class="orig">${hl(it.title)}</div>` : ""}
+    ${it.authors ? `<div class="orig">${hl(it.authors)}</div>` : ""}
+    ${sum ? `<div class="sum">${hl(sum)}</div>` : ""}
+    <div class="foot">
+      <div class="tags">${it.cats.map(c => catById[c] ? `<button class="tag" data-cat="${c}">#${esc(catById[c].short)}</button>` : "").join(" ")}</div>
+      <button class="star" data-star="${it.id}" aria-pressed="${saved.has(it.id)}" aria-label="저장">${saved.has(it.id)?"★":"☆"}</button>
+    </div>
+  </article>`;
+}
+
+function render(){
+  renderCats();
+  const c = catById[state.cat];
+  $("#intro").innerHTML = c ? `<div class="intro"><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p></div>` : "";
+  const rows = filtered();
+  $("#count").textContent = `${rows.length.toLocaleString()}건` + (state.q ? ` · “${state.q}” 검색 결과` : "");
+  $("#list").innerHTML = rows.length ? rows.slice(0, state.shown).map(card).join("") :
+    `<div class="empty">${state.cat==="saved" ? "☆를 눌러 저장한 자료가 여기에 모입니다." : "조건에 맞는 자료가 없습니다.<br>검색어나 필터를 바꿔 보세요."}</div>`;
+  $("#more").hidden = rows.length <= state.shown;
+  $("#clear").style.display = state.q ? "block" : "none";
+}
+
+function setSeg(id, key){
+  $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    state[key] = b.dataset.v; state.shown = 30;
+    $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    render();
+  });
+}
+setSeg("#f-type","type"); setSeg("#f-lang","lang"); setSeg("#f-period","period");
+
+function selectCat(id){
+  state.cat = id; state.shown = 30; render(); window.scrollTo({top:0});
+  document.querySelector(`.chip[data-id="${id}"]`)?.scrollIntoView({inline:"center", block:"nearest"});
+}
+$("#cats").addEventListener("click", e => { const b = e.target.closest(".chip"); if(b) selectCat(b.dataset.id); });
+$("#list").addEventListener("click", e => {
+  const t = e.target.closest(".tag"); if(t){ selectCat(t.dataset.cat); return; }
+  const s = e.target.closest(".star");
+  if(s){ const id = s.dataset.star; saved.has(id) ? saved.delete(id) : saved.add(id);
+    store.set("saved", [...saved]); render(); }
+});
+let timer;
+$("#q").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value.trim(); state.shown = 30; render(); }, 150); });
+$("#clear").addEventListener("click", () => { $("#q").value = ""; state.q = ""; render(); $("#q").focus(); });
+$("#more").addEventListener("click", () => { state.shown += 30; render(); });
+
+fetch("data/items.json", {cache:"no-cache"}).then(r => r.json()).then(d => {
+  DATA = d; catById = Object.fromEntries(d.categories.map(c => [c.id, c]));
+  const u = new Date(d.updated);
+  $("#updated").textContent = "업데이트 " + u.toLocaleString("ko-KR", {month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit"});
+  render();
+}).catch(() => { $("#list").innerHTML = `<div class="empty">자료를 불러오지 못했습니다.<br>인터넷 연결을 확인해 주세요.</div>`; });
+
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

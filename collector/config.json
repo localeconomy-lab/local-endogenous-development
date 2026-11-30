@@ -1,0 +1,119 @@
+{
+  "_설명": "카테고리와 검색어 설정. ko_news=국내 뉴스 검색어, en_news=해외 뉴스 검색어(자동 번역), papers=학술자료 검색어(OpenAlex). 검색어를 고치거나 추가하면 다음 자동 업데이트부터 반영됩니다.",
+  "news_per_query": 15,
+  "papers_per_query": 8,
+  "paper_years": 3,
+  "keep_days": 365,
+  "max_items": 6000,
+  "translate_per_run": 150,
+  "categories": [
+    {
+      "id": "c01",
+      "name": "지역순환경제란 무엇인가",
+      "short": "지역순환경제",
+      "desc": "지역에서 번 돈이 지역 밖으로 빠져나가지 않고 지역 안에서 여러 번 돌도록(지역승수효과) 소비·생산·금융·공공조달·에너지를 연결하는 경제 전략입니다. 이론, 원칙, 전략, 토론회 소식을 모읍니다.",
+      "ko_news": ["지역순환경제", "지역순환경제 토론회", "지역 내 경제순환", "지역경제 선순환 전략", "지역승수효과"],
+      "en_news": ["\"local multiplier effect\"", "\"local economy\" leakage localisation", "\"economic localization\""],
+      "papers": ["\"local multiplier\"", "\"economic localization\"", "지역순환경제"]
+    },
+    {
+      "id": "c02",
+      "name": "지역화폐",
+      "short": "지역화폐",
+      "desc": "지역사랑상품권, 온누리상품권 등 국내 지역화폐 정책과 세계 각지의 지역·보완화폐 동향을 모읍니다.",
+      "ko_news": ["지역화폐", "지역사랑상품권", "온누리상품권", "지역화폐 예산"],
+      "en_news": ["\"local currency\" community town", "\"community currency\"", "\"complementary currency\""],
+      "papers": ["\"complementary currency\"", "\"community currency\" local", "지역화폐"]
+    },
+    {
+      "id": "c03",
+      "name": "로컬 디지털 월렛",
+      "short": "디지털 월렛",
+      "desc": "지역화폐 앱·카드, 지자체 디지털 지갑 등 국내외 운용 사례와 블록체인·결제 기술 동향을 모읍니다.",
+      "ko_news": ["디지털 지역화폐", "지역화폐 앱", "지역화폐 플랫폼", "지자체 디지털 지갑", "지역화폐 블록체인"],
+      "en_news": ["\"digital local currency\"", "\"local digital wallet\"", "city \"digital wallet\" local businesses"],
+      "papers": ["\"digital community currency\"", "\"local digital currency\""]
+    },
+    {
+      "id": "c04",
+      "name": "지역재투자",
+      "short": "지역재투자",
+      "desc": "시중은행·제조·유통 자본이 지역에서 거둔 수익을 지역에 다시 투자하도록 하는 제도(지역재투자법, 미국 CRA 등)와 동향을 모읍니다.",
+      "ko_news": ["지역재투자", "지역재투자법", "은행 지역재투자 평가", "유통 대기업 지역 기여", "지역 자금 역외유출"],
+      "en_news": ["\"Community Reinvestment Act\"", "bank \"local reinvestment\""],
+      "papers": ["\"Community Reinvestment Act\"", "\"local reinvestment\""]
+    },
+    {
+      "id": "c05",
+      "name": "지역본사제",
+      "short": "지역본사제",
+      "desc": "기업 본사·법인을 지역에 두어 세수와 의사결정, 고용이 지역에 남도록 하는 지역본사제 사례와 현황을 모읍니다.",
+      "ko_news": ["\"지역본사제\"", "\"본사 지방이전\"", "\"본사 이전\" 지역경제", "\"지역본사\" 기업"],
+      "en_news": [],
+      "papers": ["\"headquarters relocation\""]
+    },
+    {
+      "id": "c06",
+      "name": "지역공공은행과 금융민주주의",
+      "short": "공공은행",
+      "desc": "지역공공은행, 공공·협동 금융, 금융민주주의에 관한 국내외 논의와 사례(노스다코타 주립은행, 독일 저축은행 등)를 모읍니다.",
+      "ko_news": ["지역공공은행", "공공은행 설립", "금융민주주의", "지역은행 설립"],
+      "en_news": ["\"public bank\" city", "\"public banking\"", "\"Bank of North Dakota\""],
+      "papers": ["\"public banking\"", "\"public bank\"", "\"financial democracy\""]
+    },
+    {
+      "id": "c07",
+      "name": "지역공동체 부 구축 (CWB)",
+      "short": "CWB",
+      "desc": "앵커기관 조달, 지역 소유, 공정 노동, 지역 금융 등으로 지역에 부를 쌓는 지역공동체 부 구축(Community Wealth Building) 전략과 세계 정부·지자체 실천 사례를 모읍니다.",
+      "ko_news": ["\"지역공동체 부\"", "\"공동체 자산화\"", "\"공동체 부 구축\"", "\"프레스턴 모델\"", "\"앵커기관\" 지역"],
+      "en_news": ["\"community wealth building\"", "\"Preston model\"", "\"anchor institutions\" local procurement"],
+      "papers": ["\"community wealth building\"", "\"anchor institutions\""]
+    },
+    {
+      "id": "c08",
+      "name": "자기결정권",
+      "short": "자기결정권",
+      "desc": "재정·조세·산업정책 등에서 지역이 스스로 결정할 수 있는 경제적 자기결정권(지방분권, 재정자율성) 관련 이슈를 모읍니다.",
+      "ko_news": ["경제적 자기결정권", "지방분권 재정", "지방재정 자율성", "재정분권", "지역 자치권 경제"],
+      "en_news": ["\"fiscal decentralisation\" local", "local \"economic self-determination\""],
+      "papers": ["\"fiscal decentralization\"", "재정분권"]
+    },
+    {
+      "id": "c09",
+      "name": "3대 메가프로젝트",
+      "short": "메가프로젝트",
+      "desc": "3대 메가프로젝트 관련 기사와 동향을 모읍니다. (검색어는 collector/config.json에서 정확한 사업명으로 조정하세요.)",
+      "ko_news": ["3대 메가프로젝트", "메가프로젝트 지역경제"],
+      "en_news": [],
+      "papers": []
+    },
+    {
+      "id": "c10",
+      "name": "재생에너지",
+      "short": "재생에너지",
+      "desc": "햇빛소득마을, 주민참여형 재생에너지, 정부 정책, 관련 뉴스와 세계적 추세를 모읍니다.",
+      "ko_news": ["햇빛소득마을", "주민참여형 재생에너지", "재생에너지 정책", "태양광 이익공유", "재생에너지 확대"],
+      "en_news": ["community-owned renewable energy", "renewable energy global trend", "\"community solar\""],
+      "papers": ["\"community energy\"", "\"energy democracy\""]
+    },
+    {
+      "id": "c11",
+      "name": "RE100",
+      "short": "RE100",
+      "desc": "RE100은 기업이 사용하는 전력을 100% 재생에너지로 조달하겠다고 약속하는 국제 캠페인입니다(Climate Group·CDP 주관, 2014년 시작). 한국은 2021년 K-RE100 제도를 도입했습니다. 관련 기사와 국내외 정책, 한국 정부 목표 관련 소식을 모읍니다.",
+      "ko_news": ["RE100", "K-RE100", "RE100 산업단지", "RE100 정부 목표"],
+      "en_news": ["RE100 renewable electricity companies", "\"RE100\" Climate Group"],
+      "papers": ["RE100"]
+    },
+    {
+      "id": "c12",
+      "name": "사회연대경제",
+      "short": "사회연대경제",
+      "desc": "협동조합, 사회적기업, 마을기업 등 사회연대경제의 국내외 정책과 동향을 모읍니다.",
+      "ko_news": ["사회연대경제", "사회적경제 기본법", "협동조합 사회적기업 정책", "사회적경제 예산"],
+      "en_news": ["\"social and solidarity economy\"", "\"social economy\" cooperatives policy"],
+      "papers": ["\"social and solidarity economy\"", "사회적경제"]
+    }
+  ]
+}
